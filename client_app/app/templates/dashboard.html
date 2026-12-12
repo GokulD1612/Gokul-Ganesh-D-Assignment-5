@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<input id="user-role" type="hidden" value="{{ user.role }}">
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">{% if user.role == 'Admin' %}Admin Dashboard{% else %}My Leave Dashboard{% endif %}</h1>
+  <button id="refresh-button" class="btn btn-outline-secondary btn-sm" type="button">Refresh</button>
+</div>
+
+{% if user.role == 'Employee' %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">New leave request</h2>
+        <form id="leave-form">
+          <div class="mb-2">
+            <label class="form-label" for="leave-type">Leave type</label>
+            <select class="form-select" id="leave-type" name="leave_type" required>
+              <option value="">Choose</option>
+              <option>Casual</option><option>Sick</option><option>Annual</option><option>Unpaid</option>
+            </select>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col"><label class="form-label" for="start-date">Start</label><input class="form-control" id="start-date" name="start_date" type="date" required></div>
+            <div class="col"><label class="form-label" for="end-date">End</label><input class="form-control" id="end-date" name="end_date" type="date" required></div>
+          </div>
+          <div class="mb-3"><label class="form-label" for="reason">Reason</label><textarea class="form-control" id="reason" name="reason" required></textarea></div>
+          <button class="btn btn-primary w-100" type="submit"><span class="button-label">Submit request</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+{% endif %}
+    <div id="summary-row" class="row g-2 mb-3"></div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Leave requests</h2>
+          {% if user.role == 'Admin' %}
+          <select id="status-filter" class="form-select form-select-sm w-auto" aria-label="Status filter">
+            <option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option>
+          </select>
+          {% endif %}
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Reason</th><th>Status</th><th>Comment</th><th>Actions</th></tr></thead>
+            <tbody id="leave-table-body"></tbody>
+          </table>
+        </div>
+        <div id="loading-indicator" class="text-center d-none"><span class="spinner-border spinner-border-sm"></span> Loading...</div>
+        <div id="empty-state" class="text-center text-muted d-none">No leave requests found.</div>
+      </div>
+    </div>
+{% if user.role == 'Employee' %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

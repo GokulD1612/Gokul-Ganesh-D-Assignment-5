@@ -1,0 +1,6 @@
+body { background: #f4f6f8; color: #1f2933; }
+.card { border-radius: 8px; }
+.table th { white-space: nowrap; }
+.status-badge { display: inline-block; min-width: 82px; text-align: center; }
+.summary-box { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 12px; }
+.summary-box strong { display: block; font-size: 1.25rem; }
