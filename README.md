@@ -1,6 +1,6 @@
 # Employee Leave Management System
 
-A two-app Flask implementation for the graded employee leave management assignment. The API owns authentication, authorization, database operations, caching, and business rules. The browser client stores no API token in JavaScript and uses server-side Flask sessions plus jQuery AJAX.
+A two-app Flask implementation for employee leave management. The API owns authentication, authorization, database operations, caching, and business rules. The browser client stores no API token in JavaScript and uses server-side Flask sessions plus jQuery AJAX.
 
 ## Project Structure
 
@@ -12,7 +12,7 @@ A two-app Flask implementation for the graded employee leave management assignme
 ## Prerequisites
 
 - Python 3.10+
-- The supplied virtual environment at `venv/`
+- The local virtual environment at `venv/`
 
 Install dependencies:
 
@@ -54,7 +54,7 @@ Development seed accounts:
 - Admin: `admin@example.com` / `Admin123!`
 - Employee: `employee@example.com` / `Employee123!`
 
-These are predictable classroom credentials, not real credentials. Do not reuse them or commit real credentials.
+These are development-only credentials, not real credentials. Do not reuse them or commit real credentials.
 
 ## Running the Applications
 
@@ -87,13 +87,13 @@ Open `http://127.0.0.1:5000`.
 | DELETE | `/api/leaves/<id>` | Cancel while Pending | Owner |
 | PATCH | `/api/leaves/<id>/decision` | Approve or reject while Pending | Admin |
 
-API authentication uses `Authorization: Bearer <token>`.
+API authentication uses `Authorization: Bearer <JWT>`.
 
 ## Caching and Invalidation
 
 The API uses Flask-Caching `SimpleCache` with a 60-second TTL. Leave-list cache keys include the user role and user ID, with optional status/employee filters. Employee keys cannot reuse administrator or another employee's private data. Cache entries are cleared after create, update, delete, approval, or rejection.
 
-To demonstrate:
+To check caching:
 
 1. Request `GET /api/leaves` twice as Admin; the second response should contain `"cache_hit": true`.
 2. Create or decide a leave request.
@@ -128,9 +128,9 @@ venv/bin/python -m pytest -v api_app/tests/test_permissions.py
 venv/bin/python -m pytest -v client_app/tests/test_client_routes.py
 ```
 
-The suite uses isolated in-memory SQLite test databases and currently includes 22 meaningful tests covering authentication, CRUD, validation, ownership, role decisions, caching, logout/session behavior, and protected client routes.
+The suite uses isolated in-memory SQLite test databases and includes 22 tests covering authentication, CRUD, validation, ownership, role decisions, caching, logout/session behavior, and protected client routes.
 
-## Submission Evidence
+## Evidence
 
 - `Screenshots/employee-dashboard.png` - Employee dashboard with a Pending request and Edit/Cancel actions.
 - `Screenshots/admin-dashboard-before-decision.png` - Admin dashboard showing Pending and Approved requests with decision controls.
