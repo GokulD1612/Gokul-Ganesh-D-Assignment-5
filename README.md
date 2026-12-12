@@ -136,5 +136,7 @@ The suite uses isolated in-memory SQLite test databases and currently includes 2
 - `Screenshots/admin-dashboard-before-decision.png` - Admin dashboard showing Pending and Approved requests with decision controls.
 - `Screenshots/admin-dashboard-after-decision.png` - Admin dashboard after approving a request.
 - `Screenshots/api-page.png` - API application running and exposing its login endpoint.
+- `Screenshots/cache-evidence.txt` - Live cache invalidation after a mutation, followed by a cache hit.
+- `Screenshots/application-logs-evidence.txt` - API and client startup, authentication, and logout log excerpts.
 - `logs/api.log` - API startup, authentication, authorization, business, and decision events.
 - `logs/client.log` - Client login, logout, and API proxy events.

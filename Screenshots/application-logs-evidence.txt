@@ -1,0 +1,10 @@
+API log evidence
+
+2026-12-12 13:44:16,544 INFO app API application startup completed
+2026-12-12 13:43:28,291 INFO app Authentication success user_id=1 role=Admin
+
+Client log evidence
+
+2026-12-12 13:40:35,851 INFO client_app Client login success user_id=2
+2026-12-12 13:40:59,524 INFO client_app Client logout completed
+2026-12-12 13:41:03,770 INFO client_app Client login success user_id=1

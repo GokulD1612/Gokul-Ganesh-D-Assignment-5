@@ -1,0 +1,5 @@
+Cache demonstration
+
+Mutation: POST created leave_id=4
+First read after mutation: cache_hit=False, count=4
+Second read: cache_hit=True, count=4
